@@ -1,0 +1,81 @@
+
+# Tomato Ads Analytics
+# Metric definitions and documented analytical decisions
+
+metric_policies:
+  timezone: "IST"
+
+  week_definition: "Calendar week, Monday to Sunday (ISO week)"
+
+  qualifying_order_status: "delivered"
+
+  revenue_field: "items_value_inr"
+
+  revenue_rule: >
+    Use item value for delivered order attempts.
+    Exclude delivery fees.
+    Report discounts separately and do not silently subtract them.
+
+  impression_denominator: "impressions"
+
+  impression_note: >
+    CTR uses all served impressions.
+    Viewable impressions are available separately
+    and are not used in the primary CTR calculation.
+
+  attribution_window_days: 7
+
+  attribution_rule: >
+    Attribute a delivered order attempt to the most recent
+    earlier Boost click within seven days for the same customer
+    and restaurant. One order attempt can receive at most one click.
+    The seven-day window is an explicit analytical assumption
+    and should be tested using sensitivity analysis.
+
+  conversion_rule: >
+    Count distinct clicks that have at least one attributed
+    delivered order, divided by all Boost clicks.
+
+  order_id_rule: >
+    Source order IDs contain repeated values.
+    Treat each source row as an order attempt.
+    Do not automatically delete repeated IDs.
+    Investigate them before interpreting order counts.
+
+  active_campaign_rule: >
+    A campaign is active on a date when the date is on or after
+    start_date and on or before end_date.
+
+metrics:
+  gmv:
+    description: "Value of delivered ordered items in INR"
+    calculation: "SUM(items_value_inr) for delivered order attempts"
+    unit: "INR"
+
+  ad_spend:
+    description: "Total amount restaurants paid for Boost clicks"
+    calculation: "SUM(cost_inr)"
+    unit: "INR"
+
+  ctr:
+    description: "Boost click-through rate"
+    calculation: "COUNT(click_id) / SUM(impressions)"
+    unit: "ratio"
+
+  conversion_rate:
+    description: "Share of Boost clicks that led to at least one attributed delivered order"
+    calculation: "COUNT(DISTINCT converted_click_id) / COUNT(click_id)"
+    unit: "ratio"
+
+  roas:
+    description: "Attributed delivered item revenue divided by ad spend"
+    calculation: "Attributed delivered item revenue / ad_spend"
+    unit: "ratio"
+    note: "Compare the calculated result with the sales team's reported 3x."
+
+  incremental_roas:
+    description: "Estimated incremental revenue caused by Boost divided by ad spend"
+    calculation: "Estimated incremental revenue / ad_spend"
+    unit: "ratio"
+    method: "Difference-in-differences"
+    note: "This is a causal estimate, not ordinary attributed ROAS."
