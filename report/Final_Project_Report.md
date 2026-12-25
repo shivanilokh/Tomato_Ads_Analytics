@@ -1,4 +1,5 @@
 # TOMATO ADS ANALYTICS
+
 ## Advertising Campaign Incrementality & Performance Analysis
 
 **Project Type:** End-to-End Data Analytics  
@@ -143,8 +144,8 @@ SQL was used for:
 |---|---|
 | GMV | Sum of delivered order item value |
 | Ad Spend | Total Boost click cost |
-| CTR | Clicks / Impressions |
-| Conversion Rate | Attributed delivered orders / Clicks |
+| CTR | Total Boost clicks / Total served impressions |
+| Conversion Rate | Clicks with at least one attributed delivered order / Total Boost clicks |
 | ROAS | Attributed delivered revenue / Ad Spend |
 | Incremental ROAS | Estimated incremental revenue / Ad Spend |
 
@@ -411,7 +412,52 @@ Based on the analytical findings, the following areas should guide business deci
 8. **Strengthen Causal Measurement:** Use controlled experiments where possible to improve the reliability of incremental impact estimates.
 9. **Segment Campaign Performance:** Evaluate campaign outcomes across different restaurant segments to support more informed decisions.
 
-# 12. CONCLUSION
+# 12. CFO MEMO
+
+**To:** Chief Financial Officer  
+**Subject:** Tomato Ads – Advertising Performance and Incrementality Review  
+**Analysis Period:** 6 April 2026 – 4 October 2026  
+**Currency:** Indian Rupees (INR)
+
+## Executive Summary
+
+The Tomato Ads Analytics review evaluates restaurant GMV, Boost advertising expenditure, campaign engagement, attributed conversions, and potential incremental business impact.
+
+The analysis recorded total GMV of ₹44,08,75,709 and Boost advertising expenditure of ₹77,74,394.02. Calculated attributed ROAS was 3.79x, compared with the sales-reported ROAS of 3.00x. This difference requires reconciliation of revenue attribution rules, reporting definitions, and campaign-level calculations.
+
+## Key Financial Findings
+
+- **Total GMV:** ₹44,08,75,709
+- **Boost Ad Spend:** ₹77,74,394.02
+- **Calculated Attributed ROAS:** 3.79x
+- **Sales-Reported ROAS:** 3.00x
+- **Boost CTR:** 2.2937%
+- **Click Conversion Rate:** 6.3248%
+- **Restaurants Participating in Boost:** 411
+
+## Key Risks and Considerations
+
+1. Attributed ROAS should not be interpreted as incremental ROAS. It may include orders that could have occurred without advertising.
+2. The Difference-in-Differences pre-trend test produced a p-value of 0.1007. This does not provide statistically significant evidence of differential pre-trends at the 5% level, but it does not prove the parallel-trends assumption.
+3. Campaign participation was self-selected, which limits causal interpretation.
+4. The seven-day click attribution window is an analytical assumption and should be tested through sensitivity analysis.
+5. Multiple delivered order attempts associated with the same click create a potential attribution inflation risk. The exact ROAS overstatement has not been quantified.
+
+## Recommendations for Financial Decision-Making
+
+1. Reconcile calculated ROAS with the sales-reported 3.00x figure before using either as the sole basis for budget decisions.
+2. Evaluate advertising using incremental GMV and incremental ROAS, not attributed revenue alone.
+3. Run controlled campaign experiments to improve causal measurement.
+4. Monitor advertising spend, CTR, conversion, and restaurant-level performance regularly.
+5. Perform attribution-window sensitivity analysis and strengthen order-level data validation.
+
+## CFO Conclusion
+
+The analysis provides a useful financial and operational view of Tomato Ads performance. However, the current attributed ROAS and observational incrementality analysis are not sufficient on their own to establish the causal return on advertising investment.
+
+Further reconciliation, controlled experimentation, and attribution validation are recommended before making major advertising budget allocation decisions.
+
+# 13. CONCLUSION
 
 Tomato Ads Analytics demonstrates an end-to-end analytical workflow combining SQL, Python, data validation, business metrics, statistical testing, and visualization.
 
